@@ -16,79 +16,59 @@ class MyFilms extends StatefulWidget {
 class _MyFilmsStateState extends State<MyFilms> {
   @override
   Widget build(BuildContext context) {
+    final films = [
+      {
+        'title': "House of Dead",
+        'image': "HouseOfDead.jpg",
+        'details': "A group of college students fight for survival on a mysterious island. Year: 2003, Genre: Horror",
+      },
+      {
+        'title': "Ice Road",
+        'image': "iceroad.jpg",
+        'details': "Truckers embark on a dangerous rescue mission over frozen terrain. Year: 2021, Genre: Action",
+      },
+      {
+        'title': "The Abyss",
+        'image': "theabyss.jpg",
+        'details': "A civilian diving team is enlisted to search for a lost nuclear submarine. Year: 1989, Genre: Sci-Fi",
+      },
+      {
+        'title': "The Grudge",
+        'image': "thegrudge.jpg",
+        'details': "A curse born of rage passes to each victim. Year: 2004, Genre: Horror",
+      },
+    ];
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Cardfilm(
-              title: "House of Dead",
-              image: "HouseOfDead.jpg",
-              details: "A group of college students fight for survival on a mysterious island. Year: 2003, Genre: Horror",
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 0.7,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+          ),
+          itemCount: films.length,
+          itemBuilder: (context, index) {
+            final film = films[index];
+            return Cardfilm(
+              title: film['title']!,
+              image: film['image']!,
+              details: film['details']!,
               onDetails: (ctx) {
                 Navigator.push(
                   ctx,
                   MaterialPageRoute(
                     builder: (context) => BuyFilmPage(
-                      title: "House of Dead",
-                      details: "A group of college students fight for survival on a mysterious island. Year: 2003, Genre: Horror",
-                      image: "HouseOfDead.jpg",
+                      title: film['title']!,
+                      details: film['details']!,
+                      image: film['image']!,
                     ),
                   ),
                 );
               },
-            ),
-            Cardfilm(
-              title: "Ice Road",
-              image: "iceroad.jpg",
-              details: "Truckers embark on a dangerous rescue mission over frozen terrain. Year: 2021, Genre: Action",
-              onDetails: (ctx) {
-                Navigator.push(
-                  ctx,
-                  MaterialPageRoute(
-                    builder: (context) => BuyFilmPage(
-                      title: "Ice Road",
-                      details: "Truckers embark on a dangerous rescue mission over frozen terrain. Year: 2021, Genre: Action",
-                      image: "iceroad.jpg",
-                    ),
-                  ),
-                );
-              },
-            ),
-            Cardfilm(
-              title: "The Abyss",
-              image: "theabyss.jpg",
-              details: "A civilian diving team is enlisted to search for a lost nuclear submarine. Year: 1989, Genre: Sci-Fi",
-              onDetails: (ctx) {
-                Navigator.push(
-                  ctx,
-                  MaterialPageRoute(
-                    builder: (context) => BuyFilmPage(
-                      title: "The Abyss",
-                      details: "A civilian diving team is enlisted to search for a lost nuclear submarine. Year: 1989, Genre: Sci-Fi",
-                      image: "theabyss.jpg",
-                    ),
-                  ),
-                );
-              },
-            ),
-            Cardfilm(
-              title: "The Grudge",
-              image: "thegrudge.jpg",
-              details: "A curse born of rage passes to each victim. Year: 2004, Genre: Horror",
-              onDetails: (ctx) {
-                Navigator.push(
-                  ctx,
-                  MaterialPageRoute(
-                    builder: (context) => BuyFilmPage(
-                      title: "The Grudge",
-                      details: "A curse born of rage passes to each victim. Year: 2004, Genre: Horror",
-                      image: "thegrudge.jpg",
-                    ),
-                  ),
-                );
-              },
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
